@@ -1,0 +1,341 @@
+/* The font of the name and the headings. To change it, put the new file in fonts/ and change these two rules. */
+@font-face {
+  font-family: 'Wheesht Brand';
+  src: url('fonts/Nunito-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --brand-font: 'Wheesht Brand', ui-rounded, system-ui, sans-serif;
+
+  /* The app's own colours, from its src/theme.ts. */
+  --bg: #f0e9de;
+  --surface: #faf6ef;
+  --text: #1f2622;
+  --muted: #5a635e;
+  --accent: #97ac9f;
+  --accent-text: #4f6b5a;
+  --rule: rgba(31, 38, 34, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c211e;
+    --surface: #262c28;
+    --text: #f0e9de;
+    --muted: #a9b2ac;
+    --accent-text: #b5c9bc;
+    --rule: rgba(240, 233, 222, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+.brand {
+  font-family: var(--brand-font);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.wrap {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.narrow {
+  max-width: 42rem;
+}
+
+section {
+  padding: 32px 0;
+}
+
+.note,
+.subtitle {
+  color: var(--muted);
+}
+
+.note {
+  font-size: 0.94rem;
+}
+
+/* Header and footer */
+
+.site-header .wrap,
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+nav a[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Homepage */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px 64px;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.hero img {
+  width: 224px;
+  height: 224px;
+  border-radius: 50px;
+}
+
+.hero .lead {
+  max-width: 34rem;
+  margin: 16px 0;
+  font-size: 1.2rem;
+}
+
+.hero p:last-child {
+  margin-bottom: 0;
+}
+
+.sounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As in the app: by day the sound's own colour fills the panel, by night it is only in the wave. */
+.sounds li {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--tone);
+  color: #1f2622;
+}
+
+.sounds h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sounds p {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+}
+
+.sounds .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.sounds .wave {
+  display: block;
+  width: 100%;
+  height: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sounds li {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .sounds svg {
+    color: var(--tone);
+  }
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 28px 48px;
+  margin-top: 20px;
+}
+
+.features p {
+  margin: 0;
+}
+
+/* Support and privacy */
+
+.page-head {
+  padding: 48px 0 8px;
+}
+
+.page-head p {
+  margin: 8px 0 0;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: #97ac9f;
+  color: #1f2622;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+details {
+  border-bottom: 1px solid var(--rule);
+}
+
+summary {
+  padding: 14px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > p {
+  margin: 0 0 16px;
+}
+
+.policy h2 {
+  margin-top: 40px;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+.sounds li + li {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .hero img {
+    order: -1;
+    width: 112px;
+    height: 112px;
+    border-radius: 25px;
+  }
+}
