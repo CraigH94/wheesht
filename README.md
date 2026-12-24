@@ -18,6 +18,6 @@ The app's source code isn't here.
 Plain HTML and one stylesheet, with nothing to build. The header and footer are repeated in each page.
 
 - **Font:** the name and the headings use one font, set at the top of `style.css`. The rest is the device's own font.
-  Nunito's licence is in `fonts/Nunito-OFL.txt`.
+  Solway's licence is in `fonts/Solway-OFL.txt`.
 - **Colours, icon and sounds:** copied from the app. Change them here when they change there.
 - **Privacy Policy:** change its date too, and keep it true to what the app does.

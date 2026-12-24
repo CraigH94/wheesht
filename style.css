@@ -1,13 +1,13 @@
 /* The font of the name and the headings. To change it, put the new file in fonts/ and change these two rules. */
 @font-face {
   font-family: 'Wheesht Brand';
-  src: url('fonts/Nunito-Bold.ttf') format('truetype');
+  src: url('fonts/Solway-Bold.ttf') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
 
 :root {
-  --brand-font: 'Wheesht Brand', ui-rounded, system-ui, sans-serif;
+  --brand-font: 'Wheesht Brand', ui-serif, Georgia, serif;
 
   /* The app's own colours, from its src/theme.ts. */
   --bg: #f0e9de;
